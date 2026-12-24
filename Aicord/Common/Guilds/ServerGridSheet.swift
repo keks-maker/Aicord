@@ -239,6 +239,7 @@
       }
       .buttonStyle(.plain)
       .guildContextMenu(guild)
+      .serverDragDrop(guild)
       .accessibilityLabel(
         Self.spokenLabel(guild.name, hasUnread: hasUnread, mentions: mentions)
       )
@@ -294,6 +295,8 @@
         .contentShape(.rect)
       }
       .buttonStyle(.plain)
+      .serverFolderContextMenu(folder)
+      .serverFolderDrop(folder)
       .accessibilityLabel(Self.spokenLabel(name, hasUnread: hasUnread, mentions: mentions))
       .accessibilityValue(isOpen ? Text("Expanded") : Text("Collapsed"))
       .accessibilityAddTraits(containsSelected ? .isSelected : [])
