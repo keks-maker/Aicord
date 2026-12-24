@@ -3,9 +3,12 @@ name: PR Build
 on:
   pull_request:
     types: [opened, synchronize, reopened]
+  push:
+    branches: [main]
+  workflow_dispatch:
 
 concurrency:
-  group: ${{ github.workflow }}-${{ github.event.pull_request.number }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref_name }}
   cancel-in-progress: true
 
 jobs:
@@ -18,6 +21,10 @@ jobs:
         with:
           submodules: 'true'
           token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Restore file modification times
+        uses: chetan/git-restore-mtime-action@v2
 
       - name: Disable Swift macro plugin consent prompt
         run: |
@@ -28,9 +35,9 @@ jobs:
         with:
           path: |
             build
-          key: deriveddata-macos-pr-${{ github.event.pull_request.number }}-${{ hashFiles('**/*.swift', '**/*.xcodeproj', '**/*.xcworkspace') }}
+          key: deriveddata-macos-pr-${{ github.event.pull_request.number || 'main' }}-${{ hashFiles('**/*.swift', '**/*.xcodeproj', '**/*.xcworkspace') }}
           restore-keys: |
-            deriveddata-macos-pr-${{ github.event.pull_request.number }}-
+            deriveddata-macos-pr-${{ github.event.pull_request.number || 'main' }}-
             deriveddata-macos-pr-
 
       - name: Force Git to use HTTPS
@@ -69,6 +76,10 @@ jobs:
         with:
           submodules: 'true'
           token: ${{ secrets.GITHUB_TOKEN }}
+          fetch-depth: 0
+
+      - name: Restore file modification times
+        uses: chetan/git-restore-mtime-action@v2
 
       - name: Disable Swift macro plugin consent prompt
         run: |
@@ -79,9 +90,9 @@ jobs:
         with:
           path: |
             build
-          key: deriveddata-ios-pr-${{ github.event.pull_request.number }}-${{ hashFiles('**/*.swift', '**/*.xcodeproj', '**/*.xcworkspace') }}
+          key: deriveddata-ios-pr-${{ github.event.pull_request.number || 'main' }}-${{ hashFiles('**/*.swift', '**/*.xcodeproj', '**/*.xcworkspace') }}
           restore-keys: |
-            deriveddata-ios-pr-${{ github.event.pull_request.number }}-
+            deriveddata-ios-pr-${{ github.event.pull_request.number || 'main' }}-
             deriveddata-ios-pr-
 
       - name: Force Git to use HTTPS
