@@ -16,8 +16,9 @@ struct SidebarView: View {
 
   var body: some View {
     #if os(iOS)
-      // the iPad sidebar: the server column, which swipes away and back
-      ServerNavigation { channels }
+      // the iPad sidebar: the server picker the user chose, the name in top style
+      // sits in the toolbar
+      ServerNavigation(showsTopHeader: false) { channels }
     #else
       HStack(spacing: 0) {
         guildScroller

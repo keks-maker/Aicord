@@ -5,7 +5,25 @@
 
 import SwiftUI
 
+/// Where the server picker lives on iPhone and iPad.
+enum ServerPickerStyle: String, CaseIterable, Identifiable {
+  /// A bar of server icons beside the channel list.
+  case column
+  /// The server's name above the channel list, opening a grid of servers.
+  case top
+
+  var id: String { rawValue }
+
+  var title: LocalizedStringKey {
+    switch self {
+    case .column: "Column"
+    case .top: "Top"
+    }
+  }
+}
+
 enum ServerPickerPreferences {
+  static let styleKey = "Aicord.ServerPicker.Style"
   static let columnHiddenKey = "Aicord.ServerPicker.ColumnHidden"
 }
 
