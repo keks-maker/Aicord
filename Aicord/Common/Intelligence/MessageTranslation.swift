@@ -45,6 +45,10 @@ import SwiftUI
     var states: [MessageSnowflake: State] = [:]
     /// Counts finished downloads, so visible messages try again.
     var downloads = 0
+    /// Messages whose translation the reader switched back to the original.
+    private(set) var showingOriginal: Set<MessageSnowflake> = []
+    /// The text each translation was made from, so an edited message drops it.
+    @ObservationIgnored private var sourceTexts: [MessageSnowflake: String] = [:]
     /// Automatic translations the reader closed, so they don't come back.
     @ObservationIgnored private var dismissed: Set<MessageSnowflake> = []
     /// Automatic translations under way, so a message isn't started twice at once.
@@ -118,11 +122,33 @@ import SwiftUI
 
     func isShowing(_ id: MessageSnowflake) -> Bool { states[id] != nil }
 
+    func isTranslated(_ id: MessageSnowflake) -> Bool {
+      if case .translated = states[id] { return true }
+      return false
+    }
+
+    /// True when a finished translation was made from a text the message no longer has.
+    func isStale(_ message: DiscordChannel.PartialMessage) -> Bool {
+      guard isTranslated(message.id) else { return false }
+      return sourceTexts[message.id] != Self.text(of: message)
+    }
+
+    /// Drops the translation of an edited message; the original shows again.
+    func discardIfStale(_ message: DiscordChannel.PartialMessage) {
+      guard isStale(message) else { return }
+      states[message.id] = nil
+      showingOriginal.remove(message.id)
+      sourceTexts[message.id] = nil
+      dismissed.remove(message.id)
+    }
+
     /// From the message menu.
     func translate(_ message: DiscordChannel.PartialMessage) {
+      discardIfStale(message)
       let text = Self.text(of: message)
       let target = Self.target
       guard !text.isEmpty else { return }
+      showingOriginal.remove(message.id)
       guard let source = Self.detect(text) else {
         states[message.id] = .failed(String(localized: "Couldn't tell which language this is."))
         return
@@ -148,9 +174,28 @@ import SwiftUI
       }
     }
 
-    /// "Show Original": the translation goes away, and an automatic one stays away.
+    /// The translation to show in place of the text, nil while the original shows.
+    func replacement(for message: DiscordChannel.PartialMessage) -> String? {
+      let id = message.id
+      guard !showingOriginal.contains(id), case .translated(let text, _) = states[id],
+        !isStale(message)
+      else { return nil }
+      return text
+    }
+
+    /// "Show Original" / "Show Translation": a switch, the translation is kept.
+    func toggleOriginal(_ id: MessageSnowflake) {
+      if showingOriginal.contains(id) {
+        showingOriginal.remove(id)
+      } else {
+        showingOriginal.insert(id)
+      }
+    }
+
+    /// Closes a note (failure, download offer); an automatic translation stays away.
     func hide(_ id: MessageSnowflake) {
       states[id] = nil
+      showingOriginal.remove(id)
       dismissed.insert(id)
     }
 
@@ -160,6 +205,7 @@ import SwiftUI
       let codes =
         UserDefaults.standard.string(
           forKey: IntelligencePreferences.Key.autoTranslateLanguages) ?? ""
+      discardIfStale(message)
       guard !codes.isEmpty, !dismissed.contains(message.id), states[message.id] == nil,
         inFlight.insert(message.id).inserted
       else { return }
@@ -245,6 +291,7 @@ import SwiftUI
         do {
           let response = try await session.translate(text)
           states[id] = .translated(text: response.targetText, source: source)
+          sourceTexts[id] = text
           return
         } catch {
           // A cancelled task isn't a broken session: no retry, keep the session.
@@ -266,6 +313,7 @@ import SwiftUI
       do {
         let response = try await session.translate(text)
         states[id] = .translated(text: response.targetText, source: source)
+        sourceTexts[id] = text
       } catch {
         if await Self.status(from: source, to: target) != .installed {
           states[id] = .downloadAvailable(source: source, target: target)
@@ -287,7 +335,11 @@ import SwiftUI
     @AppStorage(IntelligencePreferences.Key.autoTranslateLanguages) private var autoLanguages = ""
 
     func body(content: Content) -> some View {
-      content.task(id: "\(enabled)|\(autoLanguages)|\(MessageTranslator.shared.downloads)") {
+      content.task(
+        id:
+          "\(enabled)|\(autoLanguages)|\(MessageTranslator.shared.downloads)|\(MessageTranslator.text(of: message))"
+      ) {
+        MessageTranslator.shared.discardIfStale(message)
         guard enabled, !autoLanguages.isEmpty else { return }
         await MessageTranslator.shared.translateAutomatically(message)
       }
@@ -300,17 +352,18 @@ import SwiftUI
     }
   }
 
-  /// The translation under a message's text, with "Show Original".
+  /// The note under a message's text: progress, the download offer, or the
+  /// "Translated from …" footer with the switch between translation and original.
+  /// The translated text itself replaces the message text in `MessageBody`.
   struct MessageTranslationView: View {
     let message: DiscordChannel.PartialMessage
     private var translator: MessageTranslator { .shared }
 
     var body: some View {
-      if let state = translator.states[message.id] {
+      if let state = translator.states[message.id], !translator.isStale(message) {
         box(for: state)
       }
     }
-
     @ViewBuilder
     private func box(for state: MessageTranslator.State) -> some View {
       VStack(alignment: .leading, spacing: 4) {
@@ -352,34 +405,41 @@ import SwiftUI
           }
           .font(.caption)
           .foregroundStyle(.secondary)
-        case .translated(let text, let source):
-          Text(text)
-            .textSelection(.enabled)
-          footer("Translated from \(MessageTranslator.name(of: source))")
+        case .translated(_, let source):
+          let original = translator.showingOriginal.contains(message.id)
+          HStack(spacing: 6) {
+            Label(
+              original
+                ? LocalizedStringKey("Original · \(MessageTranslator.name(of: source))")
+                : LocalizedStringKey("Translated from \(MessageTranslator.name(of: source))"),
+              systemImage: "translate"
+            )
+            .labelStyle(.titleAndIcon)
+            Text("·")
+            Button(
+              original
+                ? LocalizedStringKey("Show Translation") : LocalizedStringKey("Show Original")
+            ) {
+              translator.toggleOriginal(message.id)
+            }
+            .buttonStyle(.borderless)
+          }
+          .font(.caption)
+          .foregroundStyle(.secondary)
         case .failed(let reason):
-          footer(LocalizedStringKey(reason))
+          HStack(spacing: 8) {
+            Label(LocalizedStringKey(reason), systemImage: "translate")
+              .labelStyle(.titleAndIcon)
+            Button("Close") {
+              translator.hide(message.id)
+            }
+            .buttonStyle(.borderless)
+          }
+          .font(.caption)
+          .foregroundStyle(.secondary)
         }
-      }
-      .padding(.leading, 10)
-      .overlay(alignment: .leading) {
-        Capsule()
-          .fill(.tint.opacity(0.6))
-          .frame(width: 3)
       }
       .frame(maxWidth: .infinity, alignment: .leading)
-    }
-
-    private func footer(_ text: LocalizedStringKey) -> some View {
-      HStack(spacing: 8) {
-        Label(text, systemImage: "translate")
-          .labelStyle(.titleAndIcon)
-        Button("Show Original") {
-          translator.hide(message.id)
-        }
-        .buttonStyle(.borderless)
-      }
-      .font(.caption)
-      .foregroundStyle(.secondary)
     }
   }
 #endif
