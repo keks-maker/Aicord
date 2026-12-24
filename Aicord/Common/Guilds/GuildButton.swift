@@ -208,6 +208,8 @@ struct GuildButton: View {
         }
         .buttonStyle(.borderless)
         .clipShape(.rect(cornerRadius: 14, style: .continuous))
+        .serverFolderContextMenu(folder)
+        .serverFolderDrop(folder)
         .accessibilityLabel(gw.serverFolderTitle(folder))
         .accessibilityValue(isExpanded ? Text("Expanded") : Text("Collapsed"))
         .accessibilityAddTraits(containsSelectedGuild ? .isSelected : [])
@@ -345,7 +347,7 @@ struct GuildButton: View {
     let guild: Guild?
     func body(content: Content) -> some View {
       if let guild {
-        content.guildContextMenu(guild)
+        content.guildContextMenu(guild).serverDragDrop(guild)
       } else {
         content
       }

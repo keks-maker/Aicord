@@ -83,13 +83,4 @@ extension GatewayStore {
         < (aMember?.joined_at ?? .init(date: .now))
     }.map(\.id)
   }
-
-  /// The name a folder goes by, as in Discord: its own, or the names of its first servers.
-  func serverFolderTitle(_ folder: ServerListEntry.Folder) -> String {
-    if folder.hasName, !folder.name.value.isEmpty { return folder.name.value }
-    let names = folder.guildIds.compactMap { user.guilds[GuildSnowflake(String($0))]?.name }
-    guard !names.isEmpty else { return String(localized: "Folder") }
-    let shown = names.prefix(3).joined(separator: ", ")
-    return names.count > 3 ? shown + "…" : shown
-  }
 }
