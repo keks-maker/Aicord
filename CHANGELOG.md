@@ -11,6 +11,10 @@ Everything Aicord has added or fixed on top of [Paicord](https://github.com/llsc
 - **New** · A translation now replaces the message text instead of showing under it. A line below says "Translated from …" and switches between the translation and the original (also in the message menu: Show Original / Show Translation); an edited message drops its old translation
 - **New** · Translation is faster and is remembered: long messages are split into sentences and translated as one batch, several run side by side, messages just above and below the screen are translated ahead of time, and finished translations are kept on this device (in the system's cache), so reopening a channel shows them at once instead of translating again
 
+### Settings
+
+- **New** · Aicord in German: all 1,856 strings and the Shortcuts texts translated, counts in proper German forms, picked by the system's language or Aicord's own language setting
+
 ## 0.1.16 (December 2026)
 
 ### Tabs
