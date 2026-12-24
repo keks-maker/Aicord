@@ -8,11 +8,14 @@ import SwiftUI
 #if os(iOS)
   import AicordKit
 
-  /// A place's channel list with the server column beside it. A swipe to the left hides
-  /// the column and one in from the left edge brings it back.
+  /// A place's channel list with the server picker the user chose: the server column
+  /// beside it, which swipes away and back, or the server's name above it.
   struct ServerNavigation<Content: View>: View {
+    /// Whether this view shows the server's name in top style. On iPad the toolbar does.
+    var showsTopHeader: Bool
     @ViewBuilder var content: Content
 
+    @AppStorage(ServerPickerPreferences.styleKey) private var style = ServerPickerStyle.column
     @AppStorage(ServerPickerPreferences.columnHiddenKey) private var columnHidden = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.appState) private var appState
@@ -24,34 +27,47 @@ import SwiftUI
     private static var exclusionKey: String { "ServerColumn" }
 
     var body: some View {
-      HStack(spacing: 0) {
-        if !columnHidden {
-          GuildScrollBar()
-            .scrollIndicators(.hidden)
-            .frame(width: Self.columnWidth)
-            .simultaneousGesture(hideGesture)
-            .onGeometryChange(for: CGRect.self) {
-              $0.frame(in: .global)
-            } action: {
-              columnFrame = $0
-              updateExclusion()
-            }
-            .onDisappear {
-              columnFrame = nil
-              updateExclusion()
-            }
-            .accessibilityAction(named: Text("Hide Servers")) { setHidden(true) }
-            .transition(.move(edge: .leading))
-        }
-        content
-          .simultaneousGesture(showGesture)
-          .overlay(alignment: .leading) {
-            if columnHidden { showHandle }
+      switch style {
+      case .column:
+        HStack(spacing: 0) {
+          if !columnHidden {
+            GuildScrollBar()
+              .scrollIndicators(.hidden)
+              .frame(width: Self.columnWidth)
+              .simultaneousGesture(hideGesture)
+              .onGeometryChange(for: CGRect.self) {
+                $0.frame(in: .global)
+              } action: {
+                columnFrame = $0
+                updateExclusion()
+              }
+              .onDisappear {
+                columnFrame = nil
+                updateExclusion()
+              }
+              .accessibilityAction(named: Text("Hide Servers")) { setHidden(true) }
+              .transition(.move(edge: .leading))
           }
+          content
+            .simultaneousGesture(showGesture)
+            .overlay(alignment: .leading) {
+              if columnHidden { showHandle }
+            }
+        }
+        .animation(reduceMotion ? nil : .smooth(duration: 0.3), value: columnHidden)
+        // with the chat open the edge swipe belongs to the chat's way back
+        .onChange(of: appState.chatOpen) { updateExclusion() }
+      case .top:
+        VStack(spacing: 0) {
+          if showsTopHeader {
+            ServerSwitcherButton()
+              .frame(maxWidth: .infinity, alignment: .leading)
+              .padding(.horizontal, 16)
+              .padding(.vertical, 8)
+          }
+          content
+        }
       }
-      .animation(reduceMotion ? nil : .smooth(duration: 0.3), value: columnHidden)
-      // with the chat open the edge swipe belongs to the chat's way back
-      .onChange(of: appState.chatOpen) { updateExclusion() }
     }
 
     private func updateExclusion() {
@@ -103,4 +119,108 @@ import SwiftUI
       .transition(.opacity)
     }
   }
+
+  /// The open server's name with a chevron; opens the server grid.
+  struct ServerSwitcherButton: View {
+    @Environment(\.appState) private var appState
+    @Environment(\.gateway) private var gw
+    @Environment(\.userInterfaceIdiom) private var idiom
+    @Environment(\.horizontalSizeClass) private var sizeClass
+    @State private var showsGrid = false
+
+    /// The layout of the phone's tabs, as `RootView` picks it: iPhone, or a narrow iPad window.
+    private var isCompact: Bool { idiom == .phone || sizeClass == .compact }
+
+    private var guild: Guild? {
+      appState.selectedGuild.flatMap { gw.user.guilds[$0] }
+    }
+
+    var body: some View {
+      Button {
+        ImpactGenerator.impact(style: .light)
+        showsGrid = true
+      } label: {
+        HStack(spacing: 6) {
+          VStack(alignment: .leading, spacing: 2) {
+            Text(guild?.name ?? String(localized: "Direct Messages"))
+              .font(isCompact ? .title3 : .title2)
+              .bold()
+              .lineLimit(1)
+              .minimumScaleFactor(0.8)
+            if isCompact, let count = guild?.member_count {
+              Text("\(count) members")
+                .font(.caption)
+                .foregroundStyle(.secondary)
+            }
+          }
+          Image(systemName: "chevron.down")
+            .font(.subheadline.weight(.semibold))
+            .foregroundStyle(.secondary)
+            .accessibilityHidden(true)
+        }
+        .contentShape(.rect)
+      }
+      .buttonStyle(.plain)
+      .accessibilityHint(Text("Choose a server"))
+      .popover(isPresented: $showsGrid) {
+        ServerGridSheet(isCompact: isCompact)
+          .frame(
+            minWidth: isCompact ? nil : 380, idealWidth: 420,
+            minHeight: isCompact ? nil : 480, idealHeight: 620
+          )
+          .presentationDetents([.medium, .large])
+          .presentationDragIndicator(.visible)
+      }
+    }
+  }
 #endif
+
+#if os(iOS)
+  /// Appearance setting: where servers are picked.
+  struct ServerPickerSettings: View {
+    @AppStorage(ServerPickerPreferences.styleKey) private var style = ServerPickerStyle.column
+
+    var body: some View {
+      Section {
+        Picker("Server Selection", selection: $style) {
+          ForEach(ServerPickerStyle.allCases) { style in
+            Text(style.title).tag(style)
+          }
+        }
+      } header: {
+        Text("Servers")
+      } footer: {
+        Text(
+          "Column shows your servers in a bar beside the channels; swipe it to the left to hide it and in from the edge to bring it back. Top shows the server's name above the channels and opens a grid of your servers."
+        )
+      }
+    }
+  }
+#endif
+
+/// The sidebar's title on iPad and Mac: the server's name, or on iPad in top style the button
+/// that opens the grid.
+struct ServerTitle: View {
+  var name: String?
+  #if os(iOS)
+    @AppStorage(ServerPickerPreferences.styleKey) private var style = ServerPickerStyle.column
+  #endif
+
+  var body: some View {
+    #if os(iOS)
+      if style == .top {
+        ServerSwitcherButton()
+      } else {
+        title
+      }
+    #else
+      title
+    #endif
+  }
+
+  private var title: some View {
+    Text(name ?? String(localized: "Direct Messages"))
+      .font(.title2)
+      .bold()
+  }
+}

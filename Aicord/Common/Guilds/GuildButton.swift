@@ -208,6 +208,7 @@ struct GuildButton: View {
         }
         .buttonStyle(.borderless)
         .clipShape(.rect(cornerRadius: 14, style: .continuous))
+        .accessibilityLabel(gw.serverFolderTitle(folder))
         .accessibilityValue(isExpanded ? Text("Expanded") : Text("Collapsed"))
         .accessibilityAddTraits(containsSelectedGuild ? .isSelected : [])
         .reverseMask(alignment: .bottomTrailing) {
