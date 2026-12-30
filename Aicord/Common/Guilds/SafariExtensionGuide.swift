@@ -113,7 +113,7 @@ struct SafariExtensionGuide: View {
   }
 
   #if os(macOS)
-    static let extensionIdentifier = (Bundle.main.bundleIdentifier ?? "net.smigi.aicord") + ".SafariExtension"
+    static let extensionIdentifier = (Bundle.main.bundleIdentifier ?? "io.github.keks-maker.aicord") + ".SafariExtension"
 
     private func refreshState() async {
       do {

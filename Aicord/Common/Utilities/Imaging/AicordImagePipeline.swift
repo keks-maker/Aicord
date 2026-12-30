@@ -53,7 +53,7 @@ actor ImagePipeline {
   /// Downloaded images on disk; Settings → Advanced shows its size and clears it.
   nonisolated let diskCache: URLCache
   private static let cacheDirectory = URL.cachesDirectory.appending(
-    path: "net.smigi.aicord.imagecache")
+    path: "io.github.keks-maker.aicord.imagecache")
   private var ongoingTasks: [URL: Task<ImageContainer, Error>] = [:]
 
   init() {

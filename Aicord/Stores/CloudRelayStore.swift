@@ -57,7 +57,7 @@ final class CloudRelayStore {
 
   @ObservationIgnored private var container: CKContainer?
   @ObservationIgnored private let logger = Logger(
-    subsystem: "net.smigi.aicord", category: "CloudRelay")
+    subsystem: "io.github.keks-maker.aicord", category: "CloudRelay")
   @ObservationIgnored private var accountObserver: NSObjectProtocol?
   @ObservationIgnored private var checkTask: Task<Void, Never>?
 

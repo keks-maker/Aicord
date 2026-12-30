@@ -80,7 +80,7 @@
     }
 
     @ObservationIgnored private let logger = Logger(
-      subsystem: "net.smigi.aicord", category: "MCPBridge")
+      subsystem: "io.github.keks-maker.aicord", category: "MCPBridge")
     @ObservationIgnored private var listener: NWListener?
     @ObservationIgnored private var recentCalls: [Date] = []
     private(set) var isRunning = false

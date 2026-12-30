@@ -21,7 +21,7 @@
     private var activity: Activity<VoiceCallAttributes>?
     private var activityCall: VoiceConnectionStore.Call?
     private var lastState: VoiceCallAttributes.ContentState?
-    private let logger = Logger(subsystem: "net.smigi.aicord", category: "LiveActivity")
+    private let logger = Logger(subsystem: "io.github.keks-maker.aicord", category: "LiveActivity")
 
     private init() {}
 

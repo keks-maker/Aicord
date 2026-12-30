@@ -83,7 +83,7 @@ enum IntelligencePreferences {
 
 /// The API key lives in the keychain of this device, never in preferences.
 enum IntelligenceKeychain {
-  private static let service = "net.smigi.aicord.intelligence"
+  private static let service = "io.github.keks-maker.aicord.intelligence"
   private static let account = "api-key"
 
   private static var query: [String: Any] {

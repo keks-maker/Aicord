@@ -14,13 +14,13 @@ import re
 import sys
 
 REPO = "lakafior/Aicord"
-BUNDLE_ID = "net.smigi.aicord"
+BUNDLE_ID = "io.github.keks-maker.aicord"
 MIN_OS = "26.0"
 IPA_NAME = "Aicord.ipa"
 
 SOURCE = {
     "name": "Aicord",
-    "identifier": "net.smigi.aicord.source",
+    "identifier": "io.github.keks-maker.aicord.source",
     "subtitle": "A native Discord client for iPhone and iPad",
     "website": f"https://github.com/{REPO}",
     "iconURL": f"https://raw.githubusercontent.com/{REPO}/main/AicordSafari/Resources/images/icon-128.png",

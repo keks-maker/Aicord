@@ -403,7 +403,7 @@ struct CustomThemesSection: View {
           do {
             guard url.startAccessingSecurityScopedResource() else {
               throw NSError(
-                domain: "net.smigi.aicord",
+                domain: "io.github.keks-maker.aicord",
                 code: 1,
                 userInfo: [
                   NSLocalizedDescriptionKey:

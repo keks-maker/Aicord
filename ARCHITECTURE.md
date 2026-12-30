@@ -60,7 +60,7 @@ Mac-only behaviour sits behind `#if os(macOS)`. Shared code changed for the Mac 
 ## The system
 
 - **One link format.** Widgets, Spotlight, Handoff, Shortcuts and notifications all open `aicord://channel/<server or @me>/<channel>[/<message>]` through `SystemIntegration`.
-- **App Group:** `group.net.smigi.aicord` on iOS and `$(DEVELOPMENT_TEAM).net.smigi.aicord` on macOS, set once as `AICORD_APP_GROUP` and read from `Info.plist`.
+- **App Group:** `group.io.github.keks-maker.aicord` on iOS and `$(DEVELOPMENT_TEAM).io.github.keks-maker.aicord` on macOS, set once as `AICORD_APP_GROUP` and read from `Info.plist`.
 - **Four App IDs on iOS** (the app, Safari, widgets and Broadcast). A free account in AltStore allows three, which was the rule until screen sharing; the fourth was added on purpose, since most people install through LiveContainer and the plan is AltStore PAL. Don't add a fifth without a reason as good.
 - **Nothing runs with the token in the background.** No push server, and App Intents bring the app to the foreground (`supportedModes = .foreground`). The widget only shows counts the app wrote while it was open.
 - **Updates** are checked against `GET /repos/lakafior/Aicord/releases/latest` (`UpdateChecker.swift`), not Sparkle. The same check works on iOS, where AltStore installs the update, and it needs no signing keys.

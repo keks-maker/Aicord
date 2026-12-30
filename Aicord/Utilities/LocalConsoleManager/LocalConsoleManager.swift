@@ -14,7 +14,7 @@ final class StdOutInterceptor: Sendable {
   static let shared = StdOutInterceptor()
 
   static let logger = Logger(
-    subsystem: Bundle.main.bundleIdentifier ?? "net.smigi.aicord",
+    subsystem: Bundle.main.bundleIdentifier ?? "io.github.keks-maker.aicord",
     category: "Console"
   )
 

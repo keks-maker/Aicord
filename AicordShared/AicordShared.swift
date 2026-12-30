@@ -121,5 +121,5 @@ struct WidgetSnapshot: Codable, Sendable {
       && unreadServers == other.unreadServers && places == other.places
   }
 
-  static let widgetKind = "net.smigi.aicord.unread"
+  static let widgetKind = "io.github.keks-maker.aicord.unread"
 }

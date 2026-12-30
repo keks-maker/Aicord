@@ -200,7 +200,7 @@ func bridgeInfo() throws -> BridgeInfo {
   }
   let home = FileManager.default.homeDirectoryForCurrentUser
   let candidates = [
-    home.appending(path: "Library/Containers/net.smigi.aicord/Data/Library/Application Support/Aicord/mcp-bridge.json"),
+    home.appending(path: "Library/Containers/io.github.keks-maker.aicord/Data/Library/Application Support/Aicord/mcp-bridge.json"),
     home.appending(path: "Library/Application Support/Aicord/mcp-bridge.json"),
   ]
   for url in candidates {

@@ -11,8 +11,8 @@ name: Release macOS
 #                              release.yml uses for AltStore PAL, so NOTARY_KEY_ID matches it
 #   NOTARY_KEY_ID              that key's ID
 #   NOTARY_ISSUER_ID           the issuer ID shown above the keys
-#   MACOS_PROVISIONING_PROFILE base64 of the Developer ID provisioning profile for net.smigi.aicord
-#                              with iCloud (CloudKit, iCloud.net.smigi.aicord) and Push. Optional: without it
+#   MACOS_PROVISIONING_PROFILE base64 of the Developer ID provisioning profile for io.github.keks-maker.aicord
+#                              with iCloud (CloudKit, iCloud.io.github.keks-maker.aicord) and Push. Optional: without it
 #                              the app is built without iCloud and Notifications Through the Mac stays off.
 #
 # Without MACOS_CERTIFICATE_P12 the job skips itself, so tags still release iOS.
@@ -135,7 +135,7 @@ jobs:
           if [[ -n "${MAC_PROFILE_NAME:-}" ]]; then
             cat >> build/export.plist <<PLIST
             <key>provisioningProfiles</key><dict>
-              <key>net.smigi.aicord</key><string>$MAC_PROFILE_NAME</string>
+              <key>io.github.keks-maker.aicord</key><string>$MAC_PROFILE_NAME</string>
             </dict>
           PLIST
           fi

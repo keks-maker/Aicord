@@ -13,7 +13,7 @@
 # certificate in the keychain. The build is marked AICORD_DISTRIBUTION=altstore-pal, which turns off the
 # GitHub update check (AltStore updates it). VERSION overrides the project's MARKETING_VERSION (CI passes the tag).
 # The app has iCloud (CloudKit) and push for Notifications Through the Mac, so the App ID needs both and the
-# container iCloud.net.smigi.aicord; AICORD_CLOUDKIT=0 builds without them (the option then stays off).
+# container iCloud.io.github.keks-maker.aicord; AICORD_CLOUDKIT=0 builds without them (the option then stays off).
 set -euo pipefail
 cd "$(dirname "$0")/.."
 
@@ -23,10 +23,10 @@ MODE="${1:-}"
 PBX=Aicord.xcodeproj/project.pbxproj
 VERSION="${VERSION:-$(sed -nE 's/^[[:space:]]*MARKETING_VERSION = ([^;]+);/\1/p' "$PBX" | head -1)}"
 # The app target's team (the project level still carries upstream's).
-TEAM="$(grep -B90 'PRODUCT_BUNDLE_IDENTIFIER = net.smigi.aicord;' "$PBX" \
+TEAM="$(grep -B90 'PRODUCT_BUNDLE_IDENTIFIER = "io.github.keks-maker.aicord";' "$PBX" \
   | sed -nE 's/^[[:space:]]*DEVELOPMENT_TEAM = ([A-Z0-9]+);/\1/p' | tail -1)"
 [[ -n "$VERSION" ]] || { echo "No MARKETING_VERSION in $PBX" >&2; exit 1; }
-[[ -n "$TEAM" ]] || { echo "No DEVELOPMENT_TEAM for net.smigi.aicord in $PBX" >&2; exit 1; }
+[[ -n "$TEAM" ]] || { echo "No DEVELOPMENT_TEAM for io.github.keks-maker.aicord in $PBX" >&2; exit 1; }
 # App Store Connect refuses a build number it has seen for this version.
 BUILD="$(git rev-list --count HEAD 2>/dev/null || echo 1)"
 echo "Aicord iOS $VERSION ($BUILD), $MODE, team $TEAM"

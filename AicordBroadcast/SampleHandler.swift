@@ -40,7 +40,7 @@ final class SampleHandler: RPBroadcastSampleHandler, @unchecked Sendable {
   private func finish(_ message: String) {
     finishBroadcastWithError(
       NSError(
-        domain: "net.smigi.aicord.Broadcast", code: 1,
+        domain: "io.github.keks-maker.aicord.Broadcast", code: 1,
         userInfo: [NSLocalizedDescriptionKey: message]))
   }
 

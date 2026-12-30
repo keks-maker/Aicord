@@ -31,7 +31,7 @@ final class SystemIntegration {
   static let shared = SystemIntegration()
 
   static let spotlightEnabledKey = "Aicord.Spotlight.Enabled"
-  static let channelActivityType = "net.smigi.aicord.channel"
+  static let channelActivityType = "io.github.keks-maker.aicord.channel"
 
   private enum Domain {
     static let channels = "channels"
@@ -39,7 +39,7 @@ final class SystemIntegration {
   }
 
   private let index = CSSearchableIndex(name: "Aicord")
-  private let logger = Logger(subsystem: "net.smigi.aicord", category: "System")
+  private let logger = Logger(subsystem: "io.github.keks-maker.aicord", category: "System")
   private var gateway: GatewayStore { GatewayStore.shared }
   private var spotlightTask: Task<Void, Never>?
   private var widgetTask: Task<Void, Never>?

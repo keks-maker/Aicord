@@ -6,7 +6,7 @@
 	<string>development</string>
 	<key>com.apple.developer.icloud-container-identifiers</key>
 	<array>
-		<string>iCloud.net.smigi.aicord</string>
+		<string>iCloud.io.github.keks-maker.aicord</string>
 	</array>
 	<key>com.apple.developer.icloud-services</key>
 	<array>

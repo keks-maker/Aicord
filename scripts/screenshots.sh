@@ -17,7 +17,7 @@ TARGET=${1:-all}
 OUT=${2:-screenshots}
 ROOT=${0:A:h:h}
 BUILD=$ROOT/build/screenshots
-BUNDLE=net.smigi.aicord
+BUNDLE=io.github.keks-maker.aicord
 DEVICE_NAME="Aicord Demo"
 DEVICE_TYPE=com.apple.CoreSimulator.SimDeviceType.iPhone-18-Pro
 # seconds from launch to a settled screen

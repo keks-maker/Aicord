@@ -318,7 +318,7 @@ struct ServerDrag: Codable, Transferable {
 
 extension UTType {
   /// A server dragged in the list: only Aicord takes it, text fields do not.
-  static let aicordServerDrag = UTType(exportedAs: "net.smigi.aicord.server-drag")
+  static let aicordServerDrag = UTType(exportedAs: "io.github.keks-maker.aicord.server-drag")
 }
 
 private struct ServerDragDrop: ViewModifier {

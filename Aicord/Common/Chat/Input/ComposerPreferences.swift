@@ -185,7 +185,7 @@ enum UploadKeychain {
     case s3SecretAccessKey = "s3-secret-access-key"
   }
 
-  private static let service = "net.smigi.aicord.upload"
+  private static let service = "io.github.keks-maker.aicord.upload"
 
   private static func query(_ item: Item) -> [String: Any] {
     [

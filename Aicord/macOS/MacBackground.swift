@@ -52,7 +52,7 @@
     @ObservationIgnored private var checkScheduled = false
     @ObservationIgnored private var activity: NSObjectProtocol?
     @ObservationIgnored private let logger = Logger(
-      subsystem: "net.smigi.aicord", category: "Background")
+      subsystem: "io.github.keks-maker.aicord", category: "Background")
 
     private init() {}
 

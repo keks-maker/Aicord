@@ -146,7 +146,7 @@ final class VoiceConnectionStore: DiscordDataStore {
   @ObservationIgnored private var pendingServer: Gateway.VoiceServerUpdate?
   @ObservationIgnored private var ringsWhenConnected = false
   @ObservationIgnored private var managerState: VoiceGatewayManager.State = .idle
-  @ObservationIgnored private let logger = Logger(subsystem: "net.smigi.aicord", category: "Voice")
+  @ObservationIgnored private let logger = Logger(subsystem: "io.github.keks-maker.aicord", category: "Voice")
 
   init() {
     VoicePreferences.register()

@@ -39,7 +39,7 @@ final class VoiceAudioEngine: @unchecked Sendable {
     channels: AVAudioChannelCount(VoiceAudioFormat.channels),
     interleaved: false
   )!
-  private let logger = Logger(subsystem: "net.smigi.aicord", category: "VoiceAudio")
+  private let logger = Logger(subsystem: "io.github.keks-maker.aicord", category: "VoiceAudio")
   /// Starting, stopping and reconfiguring run here, in order: activating the
   /// audio session blocks, so it must stay off the main thread.
   private let queue = DispatchQueue(label: "Aicord.VoiceAudio", qos: .userInitiated)

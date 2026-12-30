@@ -15,7 +15,7 @@ import Foundation
 public enum CloudRelay {
   /// The container both platforms use. It must belong to the team that signs
   /// the app on iOS and on macOS.
-  public static let containerID = "iCloud.net.smigi.aicord"
+  public static let containerID = "iCloud.io.github.keks-maker.aicord"
   public static let notificationType = "RelayNotification"
   /// Raise the number when the notification's look changes: the old
   /// subscription is then replaced.

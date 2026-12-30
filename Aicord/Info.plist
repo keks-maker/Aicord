@@ -6,7 +6,7 @@
 	<array>
 		<dict>
 			<key>UTTypeIdentifier</key>
-			<string>net.smigi.aicord.server-drag</string>
+			<string>io.github.keks-maker.aicord.server-drag</string>
 			<key>UTTypeDescription</key>
 			<string>Aicord Server</string>
 			<key>UTTypeConformsTo</key>
@@ -25,13 +25,13 @@
 	<true/>
 	<key>NSUserActivityTypes</key>
 	<array>
-		<string>net.smigi.aicord.channel</string>
+		<string>io.github.keks-maker.aicord.channel</string>
 	</array>
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
 			<key>CFBundleURLName</key>
-			<string>net.smigi.aicord.invite</string>
+			<string>io.github.keks-maker.aicord.invite</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
 				<string>aicord</string>

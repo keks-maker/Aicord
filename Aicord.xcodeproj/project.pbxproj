@@ -1979,7 +1979,7 @@
 					"-framework",
 					SafariServices,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = net.smigi.aicord.SafariExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.keks-maker.aicord.SafariExtension";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				SKIP_INSTALL = YES;
@@ -2023,7 +2023,7 @@
 					"-framework",
 					SafariServices,
 				);
-				PRODUCT_BUNDLE_IDENTIFIER = net.smigi.aicord.SafariExtension;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.keks-maker.aicord.SafariExtension";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				SDKROOT = auto;
 				SKIP_INSTALL = YES;
@@ -2039,8 +2039,8 @@
 		AA1096E52E63BE8C005BC3D2 /* Debug */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				AICORD_APP_GROUP = group.net.smigi.aicord;
-				"AICORD_APP_GROUP[sdk=macosx*]" = "$(DEVELOPMENT_TEAM).net.smigi.aicord";
+				AICORD_APP_GROUP = "group.io.github.keks-maker.aicord";
+				"AICORD_APP_GROUP[sdk=macosx*]" = "$(DEVELOPMENT_TEAM).io.github.keks-maker.aicord";
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
@@ -2107,8 +2107,8 @@
 		AA1096E62E63BE8C005BC3D2 /* Release */ = {
 			isa = XCBuildConfiguration;
 			buildSettings = {
-				AICORD_APP_GROUP = group.net.smigi.aicord;
-				"AICORD_APP_GROUP[sdk=macosx*]" = "$(DEVELOPMENT_TEAM).net.smigi.aicord";
+				AICORD_APP_GROUP = "group.io.github.keks-maker.aicord";
+				"AICORD_APP_GROUP[sdk=macosx*]" = "$(DEVELOPMENT_TEAM).io.github.keks-maker.aicord";
 				ALWAYS_SEARCH_USER_PATHS = NO;
 				ASSETCATALOG_COMPILER_GENERATE_SWIFT_ASSET_SYMBOL_EXTENSIONS = YES;
 				CLANG_ANALYZER_LOCALIZABILITY_NONLOCALIZED = YES;
@@ -2220,7 +2220,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 0.1.16;
 				OTHER_SWIFT_FLAGS = "$(inherited) -Xfrontend -disable-cxx-interop-requirement-at-import";
-				PRODUCT_BUNDLE_IDENTIFIER = net.smigi.aicord;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.keks-maker.aicord";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				"PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*]" = "$(AICORD_MAC_PROFILE)";
@@ -2291,7 +2291,7 @@
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 0.1.16;
 				OTHER_SWIFT_FLAGS = "$(inherited) -Xfrontend -disable-cxx-interop-requirement-at-import";
-				PRODUCT_BUNDLE_IDENTIFIER = net.smigi.aicord;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.keks-maker.aicord";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				PROVISIONING_PROFILE_SPECIFIER = "";
 				"PROVISIONING_PROFILE_SPECIFIER[sdk=macosx*]" = "$(AICORD_MAC_PROFILE)";
@@ -2334,7 +2334,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 0.1.16;
-				PRODUCT_BUNDLE_IDENTIFIER = net.smigi.aicord.Widgets;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.keks-maker.aicord.Widgets";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
@@ -2377,7 +2377,7 @@
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MARKETING_VERSION = 0.1.16;
-				PRODUCT_BUNDLE_IDENTIFIER = net.smigi.aicord.Widgets;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.keks-maker.aicord.Widgets";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = auto;
@@ -2413,7 +2413,7 @@
 					"@executable_path/../../Frameworks",
 				);
 				MARKETING_VERSION = 0.1.16;
-				PRODUCT_BUNDLE_IDENTIFIER = net.smigi.aicord.Broadcast;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.keks-maker.aicord.Broadcast";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = iphoneos;
@@ -2448,7 +2448,7 @@
 				);
 				MARKETING_VERSION = 0.1.16;
 				ONLY_ACTIVE_ARCH = YES;
-				PRODUCT_BUNDLE_IDENTIFIER = net.smigi.aicord.Broadcast;
+				PRODUCT_BUNDLE_IDENTIFIER = "io.github.keks-maker.aicord.Broadcast";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
 				SDKROOT = iphoneos;

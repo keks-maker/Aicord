@@ -424,7 +424,7 @@ struct CameraPreview {
     func makeUIView(context: Context) -> RPSystemBroadcastPickerView {
       let picker = RPSystemBroadcastPickerView(frame: CGRect(x: 0, y: 0, width: 44, height: 32))
       // AltStore renames the app; the extension keeps its suffix.
-      picker.preferredExtension = (Bundle.main.bundleIdentifier ?? "net.smigi.aicord") + ".Broadcast"
+      picker.preferredExtension = (Bundle.main.bundleIdentifier ?? "io.github.keks-maker.aicord") + ".Broadcast"
       picker.showsMicrophoneButton = false
       for case let button as UIButton in picker.subviews {
         button.setImage(UIImage(), for: .normal)

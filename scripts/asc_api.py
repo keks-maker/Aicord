@@ -16,7 +16,7 @@ import urllib.parse
 import urllib.request
 
 BASE = "https://api.appstoreconnect.apple.com"
-BUNDLE_ID = "net.smigi.aicord"
+BUNDLE_ID = "io.github.keks-maker.aicord"
 
 
 class APIError(Exception):
@@ -114,7 +114,7 @@ def call(method, path, body=None, query=None):
 
 def app_id():
     apps = call("GET", "/v1/apps", query={"filter[bundleId]": BUNDLE_ID})["data"]
-    # The filter matches prefixes too (net.smigi.aicord.Widgets…): take the exact one.
+    # The filter matches prefixes too (io.github.keks-maker.aicord.Widgets…): take the exact one.
     for app in apps:
         if app["attributes"]["bundleId"] == BUNDLE_ID:
             return app["id"]
