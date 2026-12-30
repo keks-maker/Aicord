@@ -1974,7 +1974,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 0.1.16;
+				MARKETING_VERSION = "0.1.16-keks.1";
 				OTHER_LDFLAGS = (
 					"-framework",
 					SafariServices,
@@ -2018,7 +2018,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 0.1.16;
+				MARKETING_VERSION = "0.1.16-keks.1";
 				OTHER_LDFLAGS = (
 					"-framework",
 					SafariServices,
@@ -2218,7 +2218,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 0.1.16;
+				MARKETING_VERSION = "0.1.16-keks.1";
 				OTHER_SWIFT_FLAGS = "$(inherited) -Xfrontend -disable-cxx-interop-requirement-at-import";
 				PRODUCT_BUNDLE_IDENTIFIER = "io.github.keks-maker.aicord";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -2289,7 +2289,7 @@
 				LD_RUNPATH_SEARCH_PATHS = "@executable_path/Frameworks";
 				"LD_RUNPATH_SEARCH_PATHS[sdk=macosx*]" = "@executable_path/../Frameworks";
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 0.1.16;
+				MARKETING_VERSION = "0.1.16-keks.1";
 				OTHER_SWIFT_FLAGS = "$(inherited) -Xfrontend -disable-cxx-interop-requirement-at-import";
 				PRODUCT_BUNDLE_IDENTIFIER = "io.github.keks-maker.aicord";
 				PRODUCT_NAME = "$(TARGET_NAME)";
@@ -2333,7 +2333,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 0.1.16;
+				MARKETING_VERSION = "0.1.16-keks.1";
 				PRODUCT_BUNDLE_IDENTIFIER = "io.github.keks-maker.aicord.Widgets";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -2376,7 +2376,7 @@
 					"@executable_path/../../../../Frameworks",
 				);
 				MACOSX_DEPLOYMENT_TARGET = 26.0;
-				MARKETING_VERSION = 0.1.16;
+				MARKETING_VERSION = "0.1.16-keks.1";
 				PRODUCT_BUNDLE_IDENTIFIER = "io.github.keks-maker.aicord.Widgets";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -2412,7 +2412,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 0.1.16;
+				MARKETING_VERSION = "0.1.16-keks.1";
 				PRODUCT_BUNDLE_IDENTIFIER = "io.github.keks-maker.aicord.Broadcast";
 				PRODUCT_NAME = "$(TARGET_NAME)";
 				REGISTER_APP_GROUPS = YES;
@@ -2446,7 +2446,7 @@
 					"@executable_path/Frameworks",
 					"@executable_path/../../Frameworks",
 				);
-				MARKETING_VERSION = 0.1.16;
+				MARKETING_VERSION = "0.1.16-keks.1";
 				ONLY_ACTIVE_ARCH = YES;
 				PRODUCT_BUNDLE_IDENTIFIER = "io.github.keks-maker.aicord.Broadcast";
 				PRODUCT_NAME = "$(TARGET_NAME)";

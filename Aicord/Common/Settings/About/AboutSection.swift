@@ -9,7 +9,8 @@
 import SwiftUI
 
 extension SettingsView {
-  static let repositoryURL = URL(string: "https://github.com/lakafior/Aicord")!
+  static let repositoryURL = URL(string: "https://github.com/keks-maker/Aicord")!
+  static let originalURL = URL(string: "https://github.com/lakafior/Aicord")!
   static let licenseURL = URL(string: "https://www.gnu.org/licenses/gpl-3.0.html")!
   static let upstreamURL = URL(string: "https://github.com/llsc12/Paicord")!
 
@@ -44,6 +45,13 @@ extension SettingsView {
     Section {
       Link(destination: Self.repositoryURL) {
         Label("Source Code", systemImage: "chevron.left.forwardslash.chevron.right")
+      }
+      Link(destination: Self.originalURL) {
+        Label {
+          Text(verbatim: "lakafior/Aicord")
+        } icon: {
+          Image(systemName: "arrow.triangle.branch")
+        }
       }
       Link(destination: Self.licenseURL) {
         LabeledContent {

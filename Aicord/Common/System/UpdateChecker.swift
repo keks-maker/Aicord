@@ -18,7 +18,7 @@ final class UpdateChecker {
   private static let lastCheckKey = "Aicord.Updates.LastCheck"
   private static let dismissedKey = "Aicord.Updates.Dismissed"
   static let latestURL = URL(
-    string: "https://api.github.com/repos/lakafior/Aicord/releases/latest")!
+    string: "https://api.github.com/repos/keks-maker/Aicord/releases/latest")!
 
   struct Release: Decodable, Equatable {
     var tag_name: String
@@ -107,20 +107,27 @@ final class UpdateChecker {
   }
 
   /// Compares dotted versions numerically: 0.10.0 is newer than 0.9.1.
+  /// This fork's `-keks.N` suffix decides between equal numbers, so
+  /// 0.1.16 < 0.1.16-keks.1 < 0.1.16-keks.2 < 0.1.17-keks.1. Other suffixes
+  /// are ignored.
   nonisolated static func isNewer(_ candidate: String, than current: String) -> Bool {
-    func parts(_ version: String) -> [Int] {
-      version.split(separator: "-").first.map {
-        $0.split(separator: ".").map { Int($0) ?? 0 }
-      } ?? []
+    func parts(_ version: String) -> (numbers: [Int], revision: Int) {
+      let pieces = version.split(separator: "-", maxSplits: 1)
+      let numbers = pieces.first?.split(separator: ".").map { Int($0) ?? 0 } ?? []
+      var revision = 0
+      if pieces.count > 1, pieces[1].hasPrefix("keks.") {
+        revision = Int(pieces[1].dropFirst("keks.".count)) ?? 0
+      }
+      return (numbers, revision)
     }
     let a = parts(candidate)
     let b = parts(current)
-    for i in 0..<max(a.count, b.count) {
-      let x = i < a.count ? a[i] : 0
-      let y = i < b.count ? b[i] : 0
+    for i in 0..<max(a.numbers.count, b.numbers.count) {
+      let x = i < a.numbers.count ? a.numbers[i] : 0
+      let y = i < b.numbers.count ? b.numbers[i] : 0
       if x != y { return x > y }
     }
-    return false
+    return a.revision > b.revision
   }
 }
 

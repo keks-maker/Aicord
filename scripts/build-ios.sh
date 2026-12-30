@@ -21,7 +21,7 @@ MODE="${1:-}"
 [[ "$MODE" == archive || "$MODE" == upload ]] || { echo "Usage: $0 archive|upload" >&2; exit 2; }
 
 PBX=Aicord.xcodeproj/project.pbxproj
-VERSION="${VERSION:-$(sed -nE 's/^[[:space:]]*MARKETING_VERSION = ([^;]+);/\1/p' "$PBX" | head -1)}"
+VERSION="${VERSION:-$(sed -nE 's/^[[:space:]]*MARKETING_VERSION = "?([^";]+)"?;/\1/p' "$PBX" | head -1)}"
 # The app target's team (the project level still carries upstream's).
 TEAM="$(grep -B90 'PRODUCT_BUNDLE_IDENTIFIER = "io.github.keks-maker.aicord";' "$PBX" \
   | sed -nE 's/^[[:space:]]*DEVELOPMENT_TEAM = ([A-Z0-9]+);/\1/p' | tail -1)"
