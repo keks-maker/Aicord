@@ -2,26 +2,29 @@
 
 Everything Aicord has added or fixed on top of [Paicord](https://github.com/llsc12/Paicord). The highlights are in the [README](README.md) and what's still to come in the [roadmap](ROADMAP.md).
 
-## Unreleased
+## 0.1.16-keks.1 (December 2026)
 
-### Intelligence
+### Servers
+
+- **New** · The server column marks the open server as Discord does: a tall pill at the edge and a rounded-square icon, and a short pill for unread servers and direct messages, which now show their mentions badge too. On iPhone and iPad, swipe the column to the left to hide it and in from the left edge (or tap the small tab) to bring it back; Aicord remembers the choice
+- **New** · Server picker on iPhone and iPad: Settings → Appearance → Servers → Server Selection offers "Column" (the bar beside the channels) or "Top", which shows the open server's name above the channels (in the toolbar on iPad) and opens a grid of your servers with direct messages on top, a search, your folders that open in place, and unread and mentions on each server. Choosing Direct Messages on iPhone switches to the Messages tab
+- **New** · Server folders: "New Folder…" in a server's menu makes a folder with a name and one of Discord's colors, "Add to Folder" and "Remove from Folder" move servers, "Edit Folder…" and "Dissolve Folder" are in the folder's menu, and dropping a server on another (or on a folder) makes or fills a folder, in the server column and in the grid. Folders are saved in your Discord settings, so they show on your other devices; in demo mode nothing is sent
+
+### Translation
 
 - **Fixed** · Automatic translation never started: the task that triggers it hung on a view that stays empty until a translation exists, so it never ran. It now starts from the message itself
 - **Fixed** · Translation is more reliable: a region in the language ("de-DE") no longer hides an installed language, a language that still has to be downloaded shows one "Download" offer with "Close" instead of nothing or a sheet that keeps coming back, the same message is no longer started twice, short or mixed-language messages are recognised more often, and translations run one at a time with the reader's own request first, so a message that scrolls away leaves the queue without breaking the session
 - **New** · A translation now replaces the message text instead of showing under it. A line below says "Translated from …" and switches between the translation and the original (also in the message menu: Show Original / Show Translation); an edited message drops its old translation
 - **New** · Translation is faster and is remembered: long messages are split into sentences and translated as one batch, several run side by side, messages just above and below the screen are translated ahead of time, and finished translations are kept on this device (in the system's cache), so reopening a channel shows them at once instead of translating again
 
-### Settings
-
-- **New** · Aicord in German: all 1,856 strings and the Shortcuts texts translated, counts in proper German forms, picked by the system's language or Aicord's own language setting
-### Servers
-
-- **New** · The server column marks the open server as Discord does: a tall pill at the edge and a rounded-square icon, and a short pill for unread servers and direct messages, which now show their mentions badge too. On iPhone and iPad, swipe the column to the left to hide it and in from the left edge (or tap the small tab) to bring it back; Aicord remembers the choice
-- **New** · Server picker on iPhone and iPad: Settings → Appearance → Servers → Server Selection offers "Column" (the bar beside the channels) or "Top", which shows the open server's name above the channels (in the toolbar on iPad) and opens a grid of your servers with direct messages on top, a search, your folders that open in place, and unread and mentions on each server. Choosing Direct Messages on iPhone switches to the Messages tab
-- **New** · Server folders: "New Folder…" in a server's menu makes a folder with a name and one of Discord's colors, "Add to Folder" and "Remove from Folder" move servers, "Edit Folder…" and "Dissolve Folder" are in the folder's menu, and dropping a server on another (or on a folder) makes or fills a folder, in the server column and in the grid. Folders are saved in your Discord settings, so they show on your other devices; in demo mode nothing is sent
 ### Chat
 
 - **New** · Bot forms (modals) show every kind of field Discord has: radio buttons, checkbox groups and single checkboxes, file upload (from Files or Photos, with the limits the bot sets), color picker, and all select menus, besides text inputs. Fields marked optional can stay empty, required ones and the number of choices or characters are checked before sending, and the form tells which field is wrong
+
+### Settings
+
+- **New** · Aicord in German: the app's texts and the Shortcuts texts translated, counts in proper German forms, picked by the system's language or Aicord's own language setting
+- **New** · This fork has its own bundle ID (`io.github.keks-maker.aicord`), so it installs beside the original Aicord and needs signing in again, and it looks for updates in the releases of [keks-maker/Aicord](https://github.com/keks-maker/Aicord/releases)
 
 ## 0.1.16 (December 2026)
 
