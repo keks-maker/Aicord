@@ -30,6 +30,8 @@ concurrency:
 jobs:
   publish:
     name: Publish the notarized version to AltStore PAL
+    # the original's AltStore PAL listing: never in a fork
+    if: github.repository == 'lakafior/Aicord'
     runs-on: ubuntu-latest
     timeout-minutes: 40
     env:

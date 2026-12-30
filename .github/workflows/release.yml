@@ -106,13 +106,8 @@ jobs:
           awk '/^## /{n++} n==1' CHANGELOG.md > notes.md
           {
             echo
-            echo "**Install on iPhone:** add the AltStore or SideStore source from"
-            echo "https://${GITHUB_REPOSITORY_OWNER,,}.github.io/${GITHUB_REPOSITORY#*/}/"
-            echo
-            echo "**AltStore PAL (EU):** add the source https://smigi.net/altstore/source.json in AltStore PAL."
-            echo "Once Apple has notarized this version, \`manifest.json\`, \`signature\` and the \`.ipa\` files"
-            echo "named with a UUID appear here: they are encrypted and only AltStore PAL can install them."
-            echo "For sideloading, take \`Aicord.ipa\`."
+            echo "**Install on iPhone or iPad:** download \`Aicord.ipa\`. It is unsigned: AltStore or SideStore"
+            echo "sign it with your own Apple ID when they install it."
           } >> notes.md
 
       - name: Create the release
@@ -129,7 +124,8 @@ jobs:
     # back and its build number cannot be used twice, so only on a tag and only
     # once the app is known to build.
     needs: ios
-    if: github.ref_type == 'tag'
+    # needs the original's Apple certificates: never in a fork
+    if: github.ref_type == 'tag' && github.repository == 'lakafior/Aicord'
     runs-on: xcode-27
     env:
       VERSION: ${{ needs.ios.outputs.version }}

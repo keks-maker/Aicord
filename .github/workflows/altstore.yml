@@ -28,7 +28,8 @@ concurrency:
 jobs:
   deploy:
     name: AltStore source on Pages
-    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    # the source and its page describe the original's downloads: never in a fork
+    if: github.repository == 'lakafior/Aicord' && (github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success')
     runs-on: ubuntu-latest
     environment:
       name: github-pages

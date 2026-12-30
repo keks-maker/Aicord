@@ -32,6 +32,8 @@ permissions:
 jobs:
   macos:
     name: Signed and notarized Mac app
+    # needs the original's Apple certificates: never in a fork
+    if: github.repository == 'lakafior/Aicord'
     runs-on: xcode-27  # macos-26 has no Xcode 27; this image is a public preview
     env:
       HAS_CERTIFICATE: ${{ secrets.MACOS_CERTIFICATE_P12 != '' }}

@@ -78,6 +78,10 @@ When something fails, the lines that matter are `DAVE …`,
 
 ## Releasing
 
+In this fork a tag only builds the unsigned `.ipa` and creates the GitHub
+release. The jobs below that need certificates or publish the AltStore source
+run in the original repository only.
+
 Pushing a `v*` tag runs `.github/workflows/release.yml`:
 
 1. builds an unsigned Release `.ipa`,
